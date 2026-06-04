@@ -1,0 +1,80 @@
+learnMSA (version 2.1.0) - multiple alignment of protein sequences
+Using GPU.
+Found tensorflow version 2.19.0
+Configuration saved to tmp/config.json
+Created 1 models from file zf-CCHH.vie
+Warning: The sequences in zf-CCHH.vie seem to be already aligned. learnMSA will ignore any gap character.
+Warning: You are aligning 15 sequences, although learnMSA is designed for large scale alignments. We recommend to have a sufficiently deep training dataset of at least 100 sequences for accurate results.
+Fitting models of lengths [24] on 15 sequences
+Batch size= 8 Learning rate= 0.1
+Using sequence weights and writing them to tmp/zf-CCHH.weights
+Using GPU
+Epoch 1/10
+48/48 - 10s - 214ms/step - loglik: -8.0326e+01 - loss: -9.3654e+02 - prior: 1016.8669
+Epoch 2/10
+48/48 - 0s - 3ms/step - loglik: -7.1218e+01 - loss: -1.3892e+03 - prior: 1460.4203
+Epoch 3/10
+48/48 - 0s - 4ms/step - loglik: -7.0065e+01 - loss: -1.5264e+03 - prior: 1596.4180
+Epoch 4/10
+48/48 - 0s - 4ms/step - loglik: -7.0441e+01 - loss: -1.5496e+03 - prior: 1620.0656
+Epoch 5/10
+48/48 - 0s - 4ms/step - loglik: -7.0587e+01 - loss: -1.5631e+03 - prior: 1633.6840
+Epoch 6/10
+48/48 - 0s - 3ms/step - loglik: -7.0871e+01 - loss: -1.5762e+03 - prior: 1647.0441
+Epoch 7/10
+48/48 - 0s - 3ms/step - loglik: -7.1060e+01 - loss: -1.5890e+03 - prior: 1660.0573
+Epoch 8/10
+48/48 - 0s - 3ms/step - loglik: -7.1209e+01 - loss: -1.6022e+03 - prior: 1673.3927
+Epoch 9/10
+48/48 - 0s - 4ms/step - loglik: -7.1472e+01 - loss: -1.6150e+03 - prior: 1686.5126
+Epoch 10/10
+48/48 - 0s - 4ms/step - loglik: -7.1349e+01 - loss: -1.6290e+03 - prior: 1700.3345
+Fitted model successfully.
+Created alignment model successfully.
+Saved surgery checkpoint to tmp/surgery_checkpoint_iter_1.model.
+Predicting on 15 sequences with bucket  boundaries [35] and batch sizes [1024] for 1 steps
+Prediction finished in 1.064s (14.09 seq/s, 1 steps)
+expansions model 0: [(0, 3), (12, 1), (24, 2)]
+Fitting models of lengths [30] on 15 sequences
+Batch size= 8 Learning rate= 0.1
+Using sequence weights and writing them to tmp/zf-CCHH.weights
+Using GPU
+Epoch 1/10
+48/48 - 9s - 197ms/step - loglik: -6.3336e+01 - loss: -2.2719e+03 - prior: 2335.2332
+Epoch 2/10
+48/48 - 0s - 3ms/step - loglik: -6.4851e+01 - loss: -2.4953e+03 - prior: 2560.1279
+Epoch 3/10
+48/48 - 0s - 3ms/step - loglik: -6.5725e+01 - loss: -2.5254e+03 - prior: 2591.1572
+Epoch 4/10
+48/48 - 0s - 3ms/step - loglik: -6.6386e+01 - loss: -2.5462e+03 - prior: 2612.6272
+Epoch 5/10
+48/48 - 0s - 3ms/step - loglik: -6.6921e+01 - loss: -2.5617e+03 - prior: 2628.5840
+Epoch 6/10
+48/48 - 0s - 4ms/step - loglik: -6.7216e+01 - loss: -2.5765e+03 - prior: 2643.6843
+Epoch 7/10
+48/48 - 0s - 3ms/step - loglik: -6.7428e+01 - loss: -2.5891e+03 - prior: 2656.5588
+Epoch 8/10
+48/48 - 0s - 4ms/step - loglik: -6.7780e+01 - loss: -2.5984e+03 - prior: 2666.1667
+Epoch 9/10
+48/48 - 0s - 3ms/step - loglik: -6.7881e+01 - loss: -2.6076e+03 - prior: 2675.4373
+Epoch 10/10
+48/48 - 0s - 3ms/step - loglik: -6.7869e+01 - loss: -2.6152e+03 - prior: 2683.1074
+Fitted model successfully.
+Created alignment model successfully.
+Time for alignment: 27.1071
+Predicting on 15 sequences with bucket  boundaries [35] and batch sizes [1024] for 1 steps
+1/1 - 2s - 2s/step - loglik: -6.7871e+01 - loss: -2.6198e+03 - prior: 2687.7202
+Likelihoods:  ['-67.8710']
+Mean likelihood:  -67.87101
+Selection criterion: SelectionCriterion.AIC
+Best model:  0 (0-based)
+Building alignment for a model of length 30 with decoding mode DecodingMode.VITERBI...
+Predicting on 15 sequences with bucket  boundaries [35] and batch sizes [1024] for 1 steps
+Prediction finished in 1.070s (14.01 seq/s, 1 steps)
+WARNING: Fixing faulty Viterbi sequences is currently not supported. SKIPPING.
+Building alignment took 0.00 seconds.
+Generating output file...
+Aligning 0 insertion slices with famsa.
+Generating output took 0.0036 seconds.
+Wrote file tmp/msa.out
+Saved HMM plot to zf-CCHH.pdf

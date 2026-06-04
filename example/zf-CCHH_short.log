@@ -1,0 +1,50 @@
+learnMSA (version 2.1.0) - multiple alignment of protein sequences
+Using GPU.
+Found tensorflow version 2.19.0
+Configuration saved to tmp/config.json
+Created 1 models from file zf-CCHH.vie
+Warning: The sequences in zf-CCHH.vie seem to be already aligned. learnMSA will ignore any gap character.
+Warning: You are aligning 15 sequences, although learnMSA is designed for large scale alignments. We recommend to have a sufficiently deep training dataset of at least 100 sequences for accurate results.
+Fitting models of lengths [10] on 15 sequences
+Batch size= 8 Learning rate= 0.1
+Using sequence weights and writing them to tmp/zf-CCHH.weights
+Using GPU
+Epoch 1/10
+48/48 - 10s - 206ms/step - loglik: -9.1169e+01 - loss: 37.9311 - prior: 53.2379
+Epoch 2/10
+48/48 - 0s - 3ms/step - loglik: -8.7096e+01 - loss: -1.7173e+02 - prior: 258.8305
+Epoch 3/10
+48/48 - 0s - 3ms/step - loglik: -8.7541e+01 - loss: -1.9398e+02 - prior: 281.5163
+Epoch 4/10
+48/48 - 0s - 3ms/step - loglik: -8.8097e+01 - loss: -2.1579e+02 - prior: 303.8886
+Epoch 5/10
+48/48 - 1s - 12ms/step - loglik: -8.8206e+01 - loss: -2.3235e+02 - prior: 320.5579
+Epoch 6/10
+48/48 - 0s - 9ms/step - loglik: -8.8360e+01 - loss: -2.4197e+02 - prior: 330.3291
+Epoch 7/10
+48/48 - 0s - 3ms/step - loglik: -8.8567e+01 - loss: -2.4824e+02 - prior: 336.8088
+Epoch 8/10
+48/48 - 0s - 3ms/step - loglik: -8.8647e+01 - loss: -2.5403e+02 - prior: 342.6798
+Epoch 9/10
+48/48 - 0s - 3ms/step - loglik: -8.8499e+01 - loss: -2.6032e+02 - prior: 348.8228
+Epoch 10/10
+48/48 - 0s - 3ms/step - loglik: -8.8768e+01 - loss: -2.6448e+02 - prior: 353.2502
+Fitted model successfully.
+Created alignment model successfully.
+Time for alignment: 14.7512
+Predicting on 15 sequences with bucket  boundaries [35] and batch sizes [1024] for 1 steps
+1/1 - 2s - 2s/step - loglik: -8.8682e+01 - loss: -2.6838e+02 - prior: 357.0607
+Likelihoods:  ['-88.6824']
+Mean likelihood:  -88.6824
+Selection criterion: SelectionCriterion.AIC
+Best model:  0 (0-based)
+Building alignment for a model of length 10 with decoding mode DecodingMode.VITERBI...
+Predicting on 15 sequences with bucket  boundaries [35] and batch sizes [1024] for 1 steps
+Prediction finished in 1.062s (14.13 seq/s, 1 steps)
+WARNING: Fixing faulty Viterbi sequences is currently not supported. SKIPPING.
+Building alignment took 0.00 seconds.
+Generating output file...
+Aligning 0 insertion slices with famsa.
+Generating output took 0.0035 seconds.
+Wrote file tmp/msa.out
+Saved HMM plot to zf-CCHH_short.pdf
