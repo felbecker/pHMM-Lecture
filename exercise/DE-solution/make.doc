@@ -1,0 +1,3 @@
+R --no-save < DE.2.R > DE.2.out
+
+

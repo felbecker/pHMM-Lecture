@@ -1,0 +1,326 @@
+
+R version 3.5.2 (2018-12-20) -- "Eggshell Igloo"
+Copyright (C) 2018 The R Foundation for Statistical Computing
+Platform: x86_64-pc-linux-gnu (64-bit)
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> # differential expression analysis of Bicyclus anynana (a butterfly) RNA-Seq data
+> # Mario Stanke, 17.6.2019
+> 
+> library(limma) # required by edgeR
+> library(edgeR) # a DE package for count data
+> # install edgeR by running this in an R shell:
+> # source("http://bioconductor.org/biocLite.R")
+> # biocLite("edgeR")
+> options(width = 200, max.print=10^5) # to print big tables and wide lines without line break
+> 
+> x <- read.delim("../../blatt9/solution/counts.tbl.gz", row.names=1, header=TRUE)
+> G <- dim(x)[1] # number of genes
+> 
+> # Info: The columns of counts.tbl and the rows of factors.tbl are in the same order.
+> f <- read.delim("../../blatt9/factors.tbl", row.names=1, header=TRUE)
+> temperature <- factor(f[,1])
+> food <- factor(f[,2])
+> sex <- factor(f[,3])
+> 
+> # create a DGEList object from the table (from package edgeR)
+> y <- DGEList(counts=x)
+> 
+> # GLM with temperature only
+> design1 <- model.matrix(~temperature, data=y$samples)
+> print(design1)
+          (Intercept) temperature27
+dpT.1.25            1             1
+dpT.1.37            1             0
+dpT.12.4            1             0
+dpT.12.59           1             1
+dpT.2.25            1             0
+dpT.3.3             1             1
+dpT.4.18            1             1
+dpT.4.24            1             1
+dpT.4.30            1             1
+dpT.4.5             1             1
+dpT.7.28            1             1
+dpT.7.51            1             0
+dpT.9.53            1             1
+htT.1.1             1             0
+htT.1.10            1             1
+htT.1.29            1             1
+htT.1.3             1             1
+htT.1.59            1             0
+htT.1.9             1             0
+htT.10.13           1             0
+htT.10.14           1             1
+htT.10.20           1             1
+htT.10.23           1             1
+htT.10.27           1             0
+htT.10.29           1             0
+htT.10.34           1             1
+htT.10.43           1             0
+htT.11.17           1             0
+htT.11.26           1             0
+htT.11.30           1             0
+htT.11.37           1             0
+htT.11.39           1             1
+htT.11.51           1             1
+htT.11.58           1             1
+htT.11.9            1             1
+htT.12.22           1             0
+htT.12.30           1             1
+htT.12.32           1             0
+htT.12.44           1             0
+htT.12.60           1             1
+htT.2.12            1             1
+htT.2.27            1             1
+htT.2.40            1             1
+htT.2.46            1             0
+htT.2.57            1             0
+htT.2.8             1             0
+htT.3.18            1             1
+htT.3.2             1             0
+htT.3.29            1             0
+htT.3.34            1             1
+htT.3.44            1             0
+htT.3.47            1             1
+htT.3.50            1             0
+htT.4.10            1             1
+htT.4.13            1             0
+htT.4.25            1             0
+htT.4.4             1             1
+htT.4.41            1             0
+htT.6.10            1             0
+htT.6.20            1             0
+htT.6.46            1             1
+htT.6.52            1             0
+htT.6.53            1             1
+htT.6.6             1             0
+htT.6.7             1             1
+htT.7.19            1             0
+htT.7.39            1             0
+htT.7.41            1             0
+htT.7.47            1             1
+htT.7.52            1             1
+htT.7.57            1             1
+htT.9.30            1             0
+htT.9.35            1             1
+htT.9.46            1             0
+htT.9.57            1             0
+htT.9.58            1             0
+htT.9.7             1             1
+attr(,"assign")
+[1] 0 1
+attr(,"contrasts")
+attr(,"contrasts")$temperature
+[1] "contr.treatment"
+
+> 
+> # GLM with full interaction
+> design2 <- model.matrix(~sex*temperature*food, data=y$samples)
+> print(design2)
+          (Intercept) sex1 temperature27 food1 sex1:temperature27 sex1:food1 temperature27:food1 sex1:temperature27:food1
+dpT.1.25            1    0             1     1                  0          0                   1                        0
+dpT.1.37            1    0             0     0                  0          0                   0                        0
+dpT.12.4            1    0             0     0                  0          0                   0                        0
+dpT.12.59           1    0             1     1                  0          0                   1                        0
+dpT.2.25            1    0             0     1                  0          0                   0                        0
+dpT.3.3             1    0             1     0                  0          0                   0                        0
+dpT.4.18            1    0             1     0                  0          0                   0                        0
+dpT.4.24            1    0             1     0                  0          0                   0                        0
+dpT.4.30            1    0             1     0                  0          0                   0                        0
+dpT.4.5             1    0             1     1                  0          0                   1                        0
+dpT.7.28            1    0             1     0                  0          0                   0                        0
+dpT.7.51            1    0             0     0                  0          0                   0                        0
+dpT.9.53            1    0             1     1                  0          0                   1                        0
+htT.1.1             1    1             0     0                  0          0                   0                        0
+htT.1.10            1    1             1     1                  1          1                   1                        1
+htT.1.29            1    0             1     0                  0          0                   0                        0
+htT.1.3             1    1             1     0                  1          0                   0                        0
+htT.1.59            1    1             0     1                  0          1                   0                        0
+htT.1.9             1    0             0     1                  0          0                   0                        0
+htT.10.13           1    0             0     0                  0          0                   0                        0
+htT.10.14           1    1             1     0                  1          0                   0                        0
+htT.10.20           1    0             1     1                  0          0                   1                        0
+htT.10.23           1    1             1     1                  1          1                   1                        1
+htT.10.27           1    0             0     1                  0          0                   0                        0
+htT.10.29           1    1             0     0                  0          0                   0                        0
+htT.10.34           1    0             1     0                  0          0                   0                        0
+htT.10.43           1    1             0     1                  0          1                   0                        0
+htT.11.17           1    0             0     0                  0          0                   0                        0
+htT.11.26           1    0             0     1                  0          0                   0                        0
+htT.11.30           1    1             0     0                  0          0                   0                        0
+htT.11.37           1    1             0     1                  0          1                   0                        0
+htT.11.39           1    0             1     1                  0          0                   1                        0
+htT.11.51           1    1             1     0                  1          0                   0                        0
+htT.11.58           1    0             1     0                  0          0                   0                        0
+htT.11.9            1    1             1     1                  1          1                   1                        1
+htT.12.22           1    1             0     1                  0          1                   0                        0
+htT.12.30           1    1             1     1                  1          1                   1                        1
+htT.12.32           1    1             0     0                  0          0                   0                        0
+htT.12.44           1    0             0     1                  0          0                   0                        0
+htT.12.60           1    1             1     0                  1          0                   0                        0
+htT.2.12            1    1             1     0                  1          0                   0                        0
+htT.2.27            1    0             1     1                  0          0                   1                        0
+htT.2.40            1    1             1     1                  1          1                   1                        1
+htT.2.46            1    1             0     0                  0          0                   0                        0
+htT.2.57            1    0             0     0                  0          0                   0                        0
+htT.2.8             1    1             0     1                  0          1                   0                        0
+htT.3.18            1    1             1     0                  1          0                   0                        0
+htT.3.2             1    1             0     0                  0          0                   0                        0
+htT.3.29            1    0             0     1                  0          0                   0                        0
+htT.3.34            1    0             1     1                  0          0                   1                        0
+htT.3.44            1    0             0     0                  0          0                   0                        0
+htT.3.47            1    1             1     1                  1          1                   1                        1
+htT.3.50            1    1             0     1                  0          1                   0                        0
+htT.4.10            1    1             1     1                  1          1                   1                        1
+htT.4.13            1    1             0     0                  0          0                   0                        0
+htT.4.25            1    1             0     1                  0          1                   0                        0
+htT.4.4             1    1             1     0                  1          0                   0                        0
+htT.4.41            1    0             0     1                  0          0                   0                        0
+htT.6.10            1    0             0     1                  0          0                   0                        0
+htT.6.20            1    1             0     0                  0          0                   0                        0
+htT.6.46            1    1             1     0                  1          0                   0                        0
+htT.6.52            1    1             0     1                  0          1                   0                        0
+htT.6.53            1    1             1     1                  1          1                   1                        1
+htT.6.6             1    0             0     0                  0          0                   0                        0
+htT.6.7             1    0             1     1                  0          0                   1                        0
+htT.7.19            1    1             0     0                  0          0                   0                        0
+htT.7.39            1    1             0     1                  0          1                   0                        0
+htT.7.41            1    0             0     1                  0          0                   0                        0
+htT.7.47            1    1             1     0                  1          0                   0                        0
+htT.7.52            1    0             1     1                  0          0                   1                        0
+htT.7.57            1    1             1     1                  1          1                   1                        1
+htT.9.30            1    1             0     1                  0          1                   0                        0
+htT.9.35            1    1             1     1                  1          1                   1                        1
+htT.9.46            1    0             0     1                  0          0                   0                        0
+htT.9.57            1    0             0     0                  0          0                   0                        0
+htT.9.58            1    1             0     0                  0          0                   0                        0
+htT.9.7             1    1             1     0                  1          0                   0                        0
+attr(,"assign")
+[1] 0 1 2 3 4 5 6 7
+attr(,"contrasts")
+attr(,"contrasts")$sex
+[1] "contr.treatment"
+
+attr(,"contrasts")$temperature
+[1] "contr.treatment"
+
+attr(,"contrasts")$food
+[1] "contr.treatment"
+
+> 
+> # estimate dispersion parameters
+> y1 <- estimateDisp(y, design1)
+> y2 <- estimateDisp(y, design2)
+> 
+> # calculate normalization factors (trimmed-mean of M-values)
+> y1 <- calcNormFactors(y1, method = "TMM")
+> y2 <- calcNormFactors(y2, method = "TMM")
+> 
+> # estimate the model parameters
+> fit1 <- glmFit(y1, design1)
+> fit2 <- glmFit(y2, design2)
+> 
+> ## null hypothesis preparations
+> contrast_temp1 = t(matrix(c(0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0), ncol=8, byrow=1))
+> print(contrast_temp1)
+     [,1] [,2] [,3] [,4]
+[1,]    0    0    0    0
+[2,]    0    0    0    0
+[3,]    1    0    0    0
+[4,]    0    0    0    0
+[5,]    0    1    0    0
+[6,]    0    0    0    0
+[7,]    0    0    0    1
+[8,]    0    0    1    0
+> # alternative to make contast matrix:
+> colnames(design2) <- make.names(colnames(design2))
+> contrast_temp2 = makeContrasts("temperature27",
++                "sex1.temperature27",
++                 "temperature27.food1",
++                 "sex1.temperature27.food1", levels = design2)
+> print(contrast_temp2)
+                          Contrasts
+Levels                     temperature27 sex1.temperature27 temperature27.food1 sex1.temperature27.food1
+  X.Intercept.                         0                  0                   0                        0
+  sex1                                 0                  0                   0                        0
+  temperature27                        1                  0                   0                        0
+  food1                                0                  0                   0                        0
+  sex1.temperature27                   0                  1                   0                        0
+  sex1.food1                           0                  0                   0                        0
+  temperature27.food1                  0                  0                   1                        0
+  sex1.temperature27.food1             0                  0                   0                        1
+> 
+> ### make likelihood-ratio tests
+> lrt1 <- glmLRT(fit1, coef=2)
+> lrt2 <- glmLRT(fit2, coef=3)
+> lrt3 <- glmLRT(fit2, contrast=contrast_temp1) # alternative to contrast: coef=c(3,5,7,8)
+> 
+> # report discoveries
+> alpha = 0.05
+> T1 = "no adjustment of P-values"
+> DE1 <- topTags(lrt1, n=G, adjust.method="none", p.value=alpha)
+> 
+> # export to tab-separated table file
+> write.table(DE1$table, "DE1.txt", quote=FALSE, sep = "\t")
+> 
+> T2 = "Bonferroni correction (FWER)"
+> DE2 <- topTags(lrt1, n=G, adjust.method="bonferroni", p.value=alpha)
+> 
+> # export to tab-separated table file
+> write.table(DE2$table, "DE2.txt", quote=FALSE, sep = "\t")
+> 
+> T3 = "Benjamini Hochberg (FDR)"
+> DE3 <- topTags(lrt1, n=G, adjust.method="BH", p.value=alpha)
+> 
+> # export to tab-separated table file
+> write.table(DE3$table, "DE3.txt", quote=FALSE, sep = "\t")
+> 
+> T4 = "Benjamini Hochberg (FDR), with interaction, H0: alpha3=0"
+> DE4 <- topTags(lrt2, n=G, adjust.method="BH", p.value=alpha)
+> 
+> # export to tab-separated table file
+> write.table(DE4$table, "DE4.txt", quote=FALSE, sep = "\t")
+> 
+> T5 = "Benjamini Hochberg (FDR), with interaction, no temp. influence"
+> DE5 <- topTags(lrt3, n=G, adjust.method="BH", p.value=alpha)
+> 
+> # export to tab-separated table file
+> write.table(DE5$table, "DE5.txt", quote=FALSE, sep = "\t")
+> 
+> cat("number of significant genes",
++       sprintf("\n%-66s", T1), dim(DE1$table)[1],
++       sprintf("\n%-66s", T2), dim(DE2$table)[1],
++       sprintf("\n%-66s", T3), dim(DE3$table)[1],
++       sprintf("\n%-66s", T4), dim(DE4$table)[1],
++       sprintf("\n%-66s", T5), dim(DE5$table)[1],
++       sprintf("\n%-66s", "total number of genes"), G, "\n")
+number of significant genes 
+no adjustment of P-values                                          9576 
+Bonferroni correction (FWER)                                       121 
+Benjamini Hochberg (FDR)                                           1498 
+Benjamini Hochberg (FDR), with interaction, H0: alpha3=0           453 
+Benjamini Hochberg (FDR), with interaction, no temp. influence     3176 
+total number of genes                                              66682 
+> 
+> pdf("volcano.pdf")
+> plot(DE4$table$logFC, -log(DE4$table$PValue, base=10), xlab="logFC", ylab="-log10(p-value)",
++      main="volcano plot, significant genes (alpha=5%)", sub=T4)
+> abline(h=-log(0.05,base=10), col="red")
+> dev.off()
+null device 
+          1 
+> 
+> 

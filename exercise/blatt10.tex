@@ -1,0 +1,79 @@
+\documentclass[12pt]{article}
+\usepackage[german]{babel}
+\usepackage[utf8]{inputenc}
+%\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{epsf}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{amsmath,amsfonts,amssymb,amsxtra,amsthm}  % z.B. fuer \text im math-modus
+\usepackage{bbold}
+\usepackage{pstricks,pst-node,pst-text,pst-3d}
+\usepackage{graphicx}
+\usepackage{enumerate}
+\pagestyle{empty}
+\usepackage{tikz}
+\usetikzlibrary[positioning] % for "below=of" etc.
+\evensidemargin0cm
+\oddsidemargin0cm
+\textwidth16cm
+\textheight24cm
+\topmargin-2cm
+\parindent 0pt
+\theoremstyle{definition} % gets rid of italics that would be used otherwise
+\newtheorem{aufgabe}{Aufgabe}
+\def \argmax {\mathop {\rm argmax}}
+\newcommand{\1}{\mathbb{1}}
+
+\begin{document}
+\begin{flushright} Stanke/Becker \end{flushright}
+\vspace{-5mm}
+\rule{\linewidth}{0.6mm}
+\begin{center}{ \Large Bioinformatik}\\
+{\large Sommersemester 2024}\vspace{-3mm}
+\end{center}
+\rule{\linewidth}{0.6mm}
+\begin{flushleft}
+{\bf \large Blatt 10}
+\end{flushleft}
+
+
+\begin{aufgabe}[Dirichlet Prior]
+Zähle die Häufigkeiten von Aminosäuren in den Spalten eines Multiple Sequence Alignments (MSA) und wende Pseudocounts aus einem Dirichlet Prior an.
+
+\begin{enumerate}
+	\item Lade das MSA \texttt{zf-CCHH.fa}, das Jupyter Notebook \texttt{dirichlet.ipynb} und die Datei \texttt{amino\_acid\_dirichlet\_1.weights.h5} herunter. Letztere enthält die Parameter eines Dirichlet Priors, der auf den Spalten von MSAs aus der Pfam Datenbank trainiert wurde.
+	\item Installiere die Python Pakete \texttt{hidten} und \texttt{learnMSA} wie im Notebook beschrieben.
+	\item Bearbeite die Aufgaben im Notebook.
+\end{enumerate}
+\end{aufgabe}
+
+
+\begin{aufgabe} (Profil-HMM)
+  Verwende das Bash-Script \texttt{hmm.sh}, um
+  \begin{enumerate}[a)]
+  \item künstliche multiple Alignments verschiedener Tiefe $m$ zu erstellen,
+  \item aus diesen Profil-HMMs zu konstruieren und
+  \item diese HMMs wiederum zu visualisieren.
+  \end{enumerate}
+  Versuche, dir aus der Ausgabe zu erschließen und ggf.~durch Veränderung der Alignmentgenerierung zu verifizieren, was die wichtigen Elemente des Dateiformats von HMMER3 bedeuten. Beantworte insbesondere
+  \begin{enumerate}[i)]
+  \item Welche Zeilen (Match-Zustände) entsprechen welchen Positionen im MSA?
+  \item Was bedeuten die Spalten und warum gibt es drei Zeilen pro Match-Zustand?
+  \item Wie kann man etwa die Emissionswahrscheinlichkeit der Aminosäure \texttt{A} im ersten Match-Zustand aus der \texttt{.hmm} Datei berechnen?
+  \item Was ist die Wahrscheinlichkeit einer Löschung (Delete) des Zeichens der dritten MSA-Spalte im HMM gebaut von 10, 100, bzw.~1000 Sequenzen?
+  \item Was ist die Wahrscheinlichkeit eines eingefügten \texttt{Q} unmittelbar vor dem letzten Match-Zustand?
+  \end{enumerate}
+
+  \textit{Tipps:}
+  \begin{itemize}
+  \item \texttt{hmmbuild} ist Teil des HMMer-Pakets (\url{http://hmmer.org/}),
+    das unter Ubuntu als Debian-Paket installiert werden kann.
+  \item \texttt{hmm2pdf} ist unter \url{https://github.com/lkuchenb/hmmer2pdf} erhältlich.
+  \end{itemize}
+\end{aufgabe}
+
+
+
+\end{document}
+
